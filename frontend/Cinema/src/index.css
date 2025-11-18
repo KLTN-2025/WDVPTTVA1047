@@ -1,0 +1,300 @@
+/* index.css */
+@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Italiana&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-gradient-to-br from-gray-50 via-white to-gray-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900;
+    background-attachment: fixed;
+    @apply text-gray-900 dark:text-gray-100;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+}
+
+/* Custom font for display headings */
+.font-italiana {
+  font-family: "Italiana", serif;
+}
+
+/* Glassmorphism effect */
+.glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.glass-dark {
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Smooth transitions */
+.transition-smooth {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Hover effects */
+.hover-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Button styles */
+.btn-primary {
+  @apply bg-cinema-gradient hover:shadow-cinema-lg text-white px-8 py-3.5 rounded-xl font-bold transition-all duration-300 shadow-cinema transform hover:scale-105 active:scale-100;
+}
+
+.btn-secondary {
+  @apply bg-white/10 backdrop-blur-md hover:bg-white/20 text-white px-8 py-3.5 rounded-xl font-bold border-2 border-white/30 hover:border-white/50 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 active:scale-100;
+}
+
+/* Card styles */
+.card-modern {
+  @apply bg-white dark:bg-gray-800 rounded-2xl shadow-lg hover:shadow-cinema-lg transition-all duration-500 overflow-hidden border border-gray-100/50 dark:border-gray-700/50;
+  backdrop-filter: blur(10px);
+}
+
+.card-gradient {
+  @apply bg-gradient-to-br from-white via-gray-50/50 to-white rounded-2xl shadow-xl hover:shadow-cinema-lg transition-all duration-500 border border-gray-200/50;
+  backdrop-filter: blur(10px);
+}
+
+/* Hide scrollbar for common browsers */
+.scrollbar-hide {
+  -ms-overflow-style: none; /* IE và Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+/* Custom scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #ff6b35;
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #f7931e;
+}
+
+.clip-path-arrow {
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.block-gradient {
+  background-image: linear-gradient(
+    to bottom,
+    #365888,
+    #345b8c,
+    #315e91,
+    #2e6295,
+    #2a6599,
+    #30669a,
+    #35669b,
+    #3a679c,
+    #46659a,
+    #506397,
+    #586194,
+    #5f5f90
+  );
+}
+
+/* Loading spinner */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spinner {
+  border: 3px solid rgba(255, 107, 53, 0.1);
+  border-top-color: #ff6b35;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+/* Pulse animation */
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 20px rgba(255, 107, 53, 0.5);
+  }
+  50% {
+    opacity: 0.8;
+    box-shadow: 0 0 30px rgba(255, 107, 53, 0.8);
+  }
+}
+
+.pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Fade in animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.6s ease-out;
+}
+
+/* Hide scrollbar for all modern browsers */
+body,
+html,
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(249 115 22) rgb(243 244 246);
+}
+
+.dark body,
+.dark html,
+.dark * {
+  scrollbar-color: rgb(234 88 12) rgb(31 41 55);
+}
+
+body::-webkit-scrollbar,
+html::-webkit-scrollbar {
+  width: 10px;
+}
+
+body::-webkit-scrollbar-track,
+html::-webkit-scrollbar-track {
+  @apply bg-gray-100 dark:bg-gray-800;
+}
+
+body::-webkit-scrollbar-thumb,
+html::-webkit-scrollbar-thumb {
+  @apply bg-cinema-accent dark:bg-orange-600;
+  border-radius: 5px;
+}
+
+body::-webkit-scrollbar-thumb:hover,
+html::-webkit-scrollbar-thumb:hover {
+  @apply bg-orange-600 dark:bg-orange-500;
+}
+
+/* Force password visibility toggle button to always show */
+.password-visibility-toggle {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+/* Modal backdrop blur */
+.modal-backdrop {
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+/* Seat selection styles */
+.seat-available {
+  @apply bg-green-500 hover:bg-green-600 text-white cursor-pointer transition-all duration-200;
+}
+
+.seat-selected {
+  @apply bg-cinema-accent text-white cursor-pointer hover:bg-orange-600 transition-all duration-200 shadow-lg scale-105;
+}
+
+.seat-booked {
+  @apply bg-red-500 text-white cursor-not-allowed opacity-60;
+}
+
+.seat-holding {
+  @apply bg-yellow-500 text-white cursor-not-allowed;
+}
+
+/* Input styles */
+.input-modern {
+  @apply w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-cinema-accent focus:border-transparent transition-all duration-200 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100;
+}
+
+/* Badge styles */
+.badge {
+  @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold;
+}
+
+.badge-success {
+  @apply bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300;
+}
+
+.badge-warning {
+  @apply bg-yellow-100 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-300;
+}
+
+.badge-danger {
+  @apply bg-red-100 dark:bg-red-900/30 text-red-800 dark:text-red-300;
+}
+
+.badge-info {
+  @apply bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300;
+}
+
+/* Section spacing */
+.section-spacing {
+  @apply py-16 md:py-24;
+}
+
+/* Container */
+.container-modern {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+/* Text styles */
+.text-gradient {
+  @apply bg-gradient-to-r from-cinema-accent via-orange-500 to-red-500 bg-clip-text text-transparent;
+}
+
+/* Shadow utilities */
+.shadow-modern {
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+}
+
+.shadow-modern-lg {
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
